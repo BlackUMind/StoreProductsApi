@@ -1,0 +1,4 @@
+docker ps --filter name=store-products-api
+
+CONTAINER ID   IMAGE                COMMAND                  CREATED              STATUS              PORTS                                         NAMES
+85d1af398392   store-products-api   "dotnet StoreProduct…"   About a minute ago   Up About a minute   0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp   store-products-api

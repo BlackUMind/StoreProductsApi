@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+.git/
+evidence/
+*.docx
+*.txt
+*.sql
+docx_media/
+README.md

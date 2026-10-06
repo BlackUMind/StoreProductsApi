@@ -1,0 +1,9 @@
+curl.exe -i http://localhost:8081/api/products
+
+HTTP/1.1 200 OK
+Content-Length: 239
+Content-Type: application/json
+Date: Tue, 06 Oct 2026 08:13:10 GMT
+Server: Kestrel
+
+{"products":[{"id":16,"title":"Apple","price":1.99,"category":"groceries"},{"id":17,"title":"Beef Steak","price":12.99,"category":"groceries"},{"id":18,"title":"Cat Food","price":8.99,"category":"groceries"}],"total":27,"skip":0,"limit":3}

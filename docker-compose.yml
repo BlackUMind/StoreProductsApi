@@ -1,0 +1,76 @@
+name: store
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: store-postgres
+    environment:
+      POSTGRES_DB: store
+      POSTGRES_USER: store
+      POSTGRES_PASSWORD: store
+    ports:
+      - "5433:5432"          # 5433 на хосте, чтобы не конфликтовать с локальным PostgreSQL
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U store -d store"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  catalog-service:
+    build: ./catalog-service
+    container_name: store-catalog
+    environment:
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=store;Username=store;Password=store"
+    ports:
+      - "8081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  inventory-service:
+    build: ./inventory-service
+    container_name: store-inventory
+    environment:
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=store;Username=store;Password=store"
+    ports:
+      - "8082:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  order-service:
+    build: ./order-service
+    container_name: store-orders
+    environment:
+      ConnectionStrings__Default: "Host=postgres;Port=5432;Database=store;Username=store;Password=store"
+      Services__CatalogUrl: "http://catalog-service:8080"
+      Services__InventoryUrl: "http://inventory-service:8080"
+    ports:
+      - "8083:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      catalog-service:
+        condition: service_started
+      inventory-service:
+        condition: service_started
+    restart: unless-stopped
+
+  web:
+    build: ./web
+    container_name: store-web
+    ports:
+      - "3000:80"            # сайт магазина: http://localhost:3000
+    depends_on:
+      - catalog-service
+      - inventory-service
+      - order-service
+    restart: unless-stopped
+
+volumes:
+  db_data:

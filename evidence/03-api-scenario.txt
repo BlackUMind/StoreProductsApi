@@ -1,0 +1,148 @@
+﻿Дата: 2026-11-27 15:27:42
+
+### Health catalog-service
+PS> curl.exe -s -i http://localhost:8081/health
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"service":"catalog-service","status":"ok"}
+
+
+### Health inventory-service
+PS> curl.exe -s -i http://localhost:8082/health
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"service":"inventory-service","status":"ok"}
+
+
+### Health order-service
+PS> curl.exe -s -i http://localhost:8083/health
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"service":"order-service","status":"ok"}
+
+
+### Каталог товаров
+PS> curl.exe -s -i http://localhost:8081/api/products
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+[{"id":1,"title":"Apple","price":1.99,"category":"groceries"},{"id":2,"title":"Beef Steak","price":12.99,"category":"groceries"},{"id":3,"title":"Cat Food","price":8.99,"category":"groceries"}]
+
+
+### Остатки на складе
+PS> curl.exe -s -i http://localhost:8082/api/stock
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+[{"productId":1,"quantity":100,"updatedAt":"2026-11-27T12:28:56.768802Z"},{"productId":2,"quantity":20,"updatedAt":"2026-11-27T12:28:56.768802Z"},{"productId":3,"quantity":50,"updatedAt":"2026-11-27T12:28:56.768802Z"}]
+
+
+### Добавить товар в каталог
+PS> curl.exe -s -i -X POST http://localhost:8081/api/products -H "Content-Type: application/json" --data "@api-tests/product.json"
+
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Location: /api/products/4
+Transfer-Encoding: chunked
+
+{"id":4,"title":"Green Tea","price":4.50,"category":"groceries"}
+
+
+### Поставка на склад: товар 4 = 40 шт.
+PS> curl.exe -s -i -X PUT http://localhost:8082/api/stock/4 -H "Content-Type: application/json" --data "@api-tests/stock.json"
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"productId":4,"quantity":40,"updatedAt":"2026-11-27T12:28:58.366421Z"}
+
+
+### Оформить заказ: 3 шт. товара 1 (order -> catalog + inventory)
+PS> curl.exe -s -i -X POST http://localhost:8083/api/orders -H "Content-Type: application/json" --data "@api-tests/order.json"
+
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Location: /api/orders/1
+Transfer-Encoding: chunked
+
+{"id":1,"productId":1,"productTitle":"Apple","quantity":3,"unitPrice":1.99,"total":5.97,"status":"CREATED","createdAt":"2026-11-27T12:28:58.49077Z"}
+
+
+### Остаток товара 1 после заказа (было 100)
+PS> curl.exe -s -i http://localhost:8082/api/stock/1
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:57 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"productId":1,"quantity":97,"updatedAt":"2026-11-27T12:28:58.467897Z"}
+
+
+### Список заказов
+PS> curl.exe -s -i http://localhost:8083/api/orders
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:58 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+[{"id":1,"productId":1,"productTitle":"Apple","quantity":3,"unitPrice":1.99,"total":5.97,"status":"CREATED","createdAt":"2026-11-27T12:28:58.49077Z"}]
+
+
+### Заказ больше остатка -> 409
+PS> curl.exe -s -i -X POST http://localhost:8083/api/orders -H "Content-Type: application/json" --data "@api-tests/order-too-many.json"
+
+HTTP/1.1 409 Conflict
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:58 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Заказ отклонён складом","inventory":{"error":"Недостаточно товара на складе","available":20,"requested":1000}}
+
+
+### Неизвестный товар -> 404
+PS> curl.exe -s -i -X POST http://localhost:8083/api/orders -H "Content-Type: application/json" --data "@api-tests/order-unknown-product.json"
+
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:28:58 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"error":"Товар 999 не найден в каталоге"}
+
+

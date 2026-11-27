@@ -1,0 +1,246 @@
+﻿Дата: 2026-11-27 15:27:42
+
+### Логи order-service
+PS> docker compose logs --no-color order-service
+
+store-orders  | info: OrderService[0]
+store-orders  |       Схема orders готова
+store-orders  | warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+store-orders  |       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+store-orders  | info: Microsoft.Hosting.Lifetime[14]
+store-orders  |       Now listening on: http://[::]:8080
+store-orders  | info: Microsoft.Hosting.Lifetime[0]
+store-orders  |       Application started. Press Ctrl+C to shut down.
+store-orders  | info: Microsoft.Hosting.Lifetime[0]
+store-orders  |       Hosting environment: Production
+store-orders  | info: Microsoft.Hosting.Lifetime[0]
+store-orders  |       Content root path: /app
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-orders  |       Request starting HTTP/1.1 GET http://localhost:8083/health - - -
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-orders  |       Executing endpoint 'HTTP: GET /health'
+store-orders  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-orders  |       Setting HTTP status code 200.
+store-orders  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-orders  |       Writing value of type '<>f__AnonymousType0`2' as Json.
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-orders  |       Executed endpoint 'HTTP: GET /health'
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-orders  |       Request finished HTTP/1.1 GET http://localhost:8083/health - 200 - application/json;+charset=utf-8 69.0674ms
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-orders  |       Request starting HTTP/1.1 GET http://localhost:8083/health - - -
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-orders  |       Executing endpoint 'HTTP: GET /health'
+store-orders  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-orders  |       Setting HTTP status code 200.
+store-orders  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-orders  |       Writing value of type '<>f__AnonymousType0`2' as Json.
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-orders  |       Executed endpoint 'HTTP: GET /health'
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-orders  |       Request finished HTTP/1.1 GET http://localhost:8083/health - 200 - application/json;+charset=utf-8 1.1840ms
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-orders  |       Request starting HTTP/1.1 POST http://localhost:8083/api/orders - application/json 34
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-orders  |       Executing endpoint 'HTTP: POST /api/orders'
+store-orders  | info: Program[0]
+store-orders  |       -> catalog-service: GET /api/products/1
+store-orders  | info: System.Net.Http.HttpClient.catalog.LogicalHandler[100]
+store-orders  |       Start processing HTTP request GET http://catalog-service:8080/api/products/1
+store-orders  | info: System.Net.Http.HttpClient.catalog.ClientHandler[100]
+store-orders  |       Sending HTTP request GET http://catalog-service:8080/api/products/1
+store-orders  | info: System.Net.Http.HttpClient.catalog.ClientHandler[101]
+store-orders  |       Received HTTP response headers after 21.3108ms - 200
+store-orders  | info: System.Net.Http.HttpClient.catalog.LogicalHandler[101]
+store-orders  |       End processing HTTP request after 27.6474ms - 200
+store-orders  | info: Program[0]
+store-orders  |       -> inventory-service: POST /api/stock/1/reserve (quantity=3)
+store-orders  | info: System.Net.Http.HttpClient.inventory.LogicalHandler[100]
+store-orders  |       Start processing HTTP request POST http://inventory-service:8080/api/stock/1/reserve
+store-orders  | info: System.Net.Http.HttpClient.inventory.ClientHandler[100]
+store-orders  |       Sending HTTP request POST http://inventory-service:8080/api/stock/1/reserve
+store-orders  | info: System.Net.Http.HttpClient.inventory.ClientHandler[101]
+store-orders  |       Received HTTP response headers after 13.5826ms - 200
+store-orders  | info: System.Net.Http.HttpClient.inventory.LogicalHandler[101]
+store-orders  |       End processing HTTP request after 13.6953ms - 200
+store-orders  | info: Program[0]
+store-orders  |       Заказ 1 создан: 3 x Apple = 5.97
+store-orders  | info: Microsoft.AspNetCore.Http.Result.CreatedResult[1]
+store-orders  |       Setting HTTP status code 201.
+store-orders  | info: Microsoft.AspNetCore.Http.Result.CreatedResult[3]
+store-orders  |       Writing value of type 'Order' as Json.
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-orders  |       Executed endpoint 'HTTP: POST /api/orders'
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-orders  |       Request finished HTTP/1.1 POST http://localhost:8083/api/orders - 201 - application/json;+charset=utf-8 106.8123ms
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-orders  |       Request starting HTTP/1.1 GET http://localhost:8083/api/orders - - -
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-orders  |       Executing endpoint 'HTTP: GET /api/orders'
+store-orders  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-orders  |       Setting HTTP status code 200.
+store-orders  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-orders  |       Writing value of type 'List`1' as Json.
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-orders  |       Executed endpoint 'HTTP: GET /api/orders'
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-orders  |       Request finished HTTP/1.1 GET http://localhost:8083/api/orders - 200 - application/json;+charset=utf-8 7.1909ms
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-orders  |       Request starting HTTP/1.1 POST http://localhost:8083/api/orders - application/json 37
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-orders  |       Executing endpoint 'HTTP: POST /api/orders'
+store-orders  | info: Program[0]
+store-orders  |       -> catalog-service: GET /api/products/2
+store-orders  | info: System.Net.Http.HttpClient.catalog.LogicalHandler[100]
+store-orders  |       Start processing HTTP request GET http://catalog-service:8080/api/products/2
+store-orders  | info: System.Net.Http.HttpClient.catalog.ClientHandler[100]
+store-orders  |       Sending HTTP request GET http://catalog-service:8080/api/products/2
+store-orders  | info: System.Net.Http.HttpClient.catalog.ClientHandler[101]
+store-orders  |       Received HTTP response headers after 2.9761ms - 200
+store-orders  | info: System.Net.Http.HttpClient.catalog.LogicalHandler[101]
+store-orders  |       End processing HTTP request after 3.0736ms - 200
+store-orders  | info: Program[0]
+store-orders  |       -> inventory-service: POST /api/stock/2/reserve (quantity=1000)
+store-orders  | info: System.Net.Http.HttpClient.inventory.LogicalHandler[100]
+store-orders  |       Start processing HTTP request POST http://inventory-service:8080/api/stock/2/reserve
+store-orders  | info: System.Net.Http.HttpClient.inventory.ClientHandler[100]
+store-orders  |       Sending HTTP request POST http://inventory-service:8080/api/stock/2/reserve
+store-orders  | info: System.Net.Http.HttpClient.inventory.ClientHandler[101]
+store-orders  |       Received HTTP response headers after 12.2797ms - 409
+store-orders  | info: System.Net.Http.HttpClient.inventory.LogicalHandler[101]
+store-orders  |       End processing HTTP request after 12.3722ms - 409
+store-orders  | info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[1]
+store-orders  |       Setting HTTP status code 409.
+store-orders  | info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[3]
+store-orders  |       Writing value of type '<>f__AnonymousType3`2' as Json.
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-orders  |       Executed endpoint 'HTTP: POST /api/orders'
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-orders  |       Request finished HTTP/1.1 POST http://localhost:8083/api/orders - 409 - application/json;+charset=utf-8 20.2967ms
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-orders  |       Request starting HTTP/1.1 POST http://localhost:8083/api/orders - application/json 36
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-orders  |       Executing endpoint 'HTTP: POST /api/orders'
+store-orders  | info: Program[0]
+store-orders  |       -> catalog-service: GET /api/products/999
+store-orders  | info: System.Net.Http.HttpClient.catalog.LogicalHandler[100]
+store-orders  |       Start processing HTTP request GET http://catalog-service:8080/api/products/999
+store-orders  | info: System.Net.Http.HttpClient.catalog.ClientHandler[100]
+store-orders  |       Sending HTTP request GET http://catalog-service:8080/api/products/999
+store-orders  | info: System.Net.Http.HttpClient.catalog.ClientHandler[101]
+store-orders  |       Received HTTP response headers after 3.4896ms - 404
+store-orders  | info: System.Net.Http.HttpClient.catalog.LogicalHandler[101]
+store-orders  |       End processing HTTP request after 3.5778ms - 404
+store-orders  | info: Microsoft.AspNetCore.Http.Result.NotFoundObjectResult[1]
+store-orders  |       Setting HTTP status code 404.
+store-orders  | info: Microsoft.AspNetCore.Http.Result.NotFoundObjectResult[3]
+store-orders  |       Writing value of type '<>f__AnonymousType1`1' as Json.
+store-orders  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-orders  |       Executed endpoint 'HTTP: POST /api/orders'
+store-orders  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-orders  |       Request finished HTTP/1.1 POST http://localhost:8083/api/orders - 404 - application/json;+charset=utf-8 5.0904ms
+
+
+### Логи inventory-service
+PS> docker compose logs --no-color inventory-service
+
+store-inventory  | info: InventoryService[0]
+store-inventory  |       Схема inventory готова
+store-inventory  | warn: Microsoft.AspNetCore.Hosting.Diagnostics[15]
+store-inventory  |       Overriding HTTP_PORTS '8080' and HTTPS_PORTS ''. Binding to values defined by URLS instead 'http://+:8080'.
+store-inventory  | info: Microsoft.Hosting.Lifetime[14]
+store-inventory  |       Now listening on: http://[::]:8080
+store-inventory  | info: Microsoft.Hosting.Lifetime[0]
+store-inventory  |       Application started. Press Ctrl+C to shut down.
+store-inventory  | info: Microsoft.Hosting.Lifetime[0]
+store-inventory  |       Hosting environment: Production
+store-inventory  | info: Microsoft.Hosting.Lifetime[0]
+store-inventory  |       Content root path: /app
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-inventory  |       Request starting HTTP/1.1 GET http://localhost:8082/health - - -
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-inventory  |       Executing endpoint 'HTTP: GET /health'
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-inventory  |       Setting HTTP status code 200.
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-inventory  |       Writing value of type '<>f__AnonymousType0`2' as Json.
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-inventory  |       Executed endpoint 'HTTP: GET /health'
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-inventory  |       Request finished HTTP/1.1 GET http://localhost:8082/health - 200 - application/json;+charset=utf-8 82.2342ms
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-inventory  |       Request starting HTTP/1.1 GET http://localhost:8082/health - - -
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-inventory  |       Executing endpoint 'HTTP: GET /health'
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-inventory  |       Setting HTTP status code 200.
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-inventory  |       Writing value of type '<>f__AnonymousType0`2' as Json.
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-inventory  |       Executed endpoint 'HTTP: GET /health'
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-inventory  |       Request finished HTTP/1.1 GET http://localhost:8082/health - 200 - application/json;+charset=utf-8 1.0111ms
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-inventory  |       Request starting HTTP/1.1 GET http://localhost:8082/api/stock - - -
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-inventory  |       Executing endpoint 'HTTP: GET /api/stock'
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-inventory  |       Setting HTTP status code 200.
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-inventory  |       Writing value of type 'List`1' as Json.
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-inventory  |       Executed endpoint 'HTTP: GET /api/stock'
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-inventory  |       Request finished HTTP/1.1 GET http://localhost:8082/api/stock - 200 - application/json;+charset=utf-8 29.3639ms
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-inventory  |       Request starting HTTP/1.1 PUT http://localhost:8082/api/stock/4 - application/json 18
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-inventory  |       Executing endpoint 'HTTP: PUT /api/stock/{productId:int}'
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-inventory  |       Setting HTTP status code 200.
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-inventory  |       Writing value of type 'StockItem' as Json.
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-inventory  |       Executed endpoint 'HTTP: PUT /api/stock/{productId:int}'
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-inventory  |       Request finished HTTP/1.1 PUT http://localhost:8082/api/stock/4 - 200 - application/json;+charset=utf-8 18.6920ms
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-inventory  |       Request starting HTTP/1.1 POST http://inventory-service:8080/api/stock/1/reserve - application/json;+charset=utf-8 -
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-inventory  |       Executing endpoint 'HTTP: POST /api/stock/{productId:int}/reserve'
+store-inventory  | info: Program[0]
+store-inventory  |       Зарезервировано 3 шт. товара 1, осталось 97
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-inventory  |       Setting HTTP status code 200.
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-inventory  |       Writing value of type 'StockItem' as Json.
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-inventory  |       Executed endpoint 'HTTP: POST /api/stock/{productId:int}/reserve'
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-inventory  |       Request finished HTTP/1.1 POST http://inventory-service:8080/api/stock/1/reserve - 200 - application/json;+charset=utf-8 8.9744ms
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-inventory  |       Request starting HTTP/1.1 GET http://localhost:8082/api/stock/1 - - -
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-inventory  |       Executing endpoint 'HTTP: GET /api/stock/{productId:int}'
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[1]
+store-inventory  |       Setting HTTP status code 200.
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.OkObjectResult[3]
+store-inventory  |       Writing value of type 'StockItem' as Json.
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-inventory  |       Executed endpoint 'HTTP: GET /api/stock/{productId:int}'
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-inventory  |       Request finished HTTP/1.1 GET http://localhost:8082/api/stock/1 - 200 - application/json;+charset=utf-8 2.9728ms
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+store-inventory  |       Request starting HTTP/1.1 POST http://inventory-service:8080/api/stock/2/reserve - application/json;+charset=utf-8 -
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+store-inventory  |       Executing endpoint 'HTTP: POST /api/stock/{productId:int}/reserve'
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[1]
+store-inventory  |       Setting HTTP status code 409.
+store-inventory  | info: Microsoft.AspNetCore.Http.Result.ConflictObjectResult[3]
+store-inventory  |       Writing value of type '<>f__AnonymousType2`3' as Json.
+store-inventory  | info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+store-inventory  |       Executed endpoint 'HTTP: POST /api/stock/{productId:int}/reserve'
+store-inventory  | info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+store-inventory  |       Request finished HTTP/1.1 POST http://inventory-service:8080/api/stock/2/reserve - 409 - application/json;+charset=utf-8 10.9812ms
+
+

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store — магазин у дома</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M8 4h22v24H8L2 16z%22 fill=%22%23FFD338%22/%3E%3Ccircle cx=%229%22 cy=%2216%22 r=%222.5%22 fill=%22%231E4632%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --celery: #EDF2E4;
+    --shelf: #FFFFFF;
+    --basil: #1E4632;
+    --basil-soft: #4C6B5B;
+    --tag: #FFD338;
+    --tag-edge: #E8B800;
+    --tomato: #D7392B;
+    --line: #CBD8C0;
+    --display: "Unbounded", "Arial Black", sans-serif;
+    --text: "Golos Text", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--celery); color: var(--basil);
+    font-family: var(--text); font-size: 16px; line-height: 1.5;
+  }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--basil); outline-offset: 2px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- header ---------- */
+  .top {
+    background: var(--basil); color: var(--celery);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .top-inner {
+    max-width: 1240px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; gap: 28px;
+  }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; text-decoration: none; color: inherit; }
+  .logo small { font-family: var(--text); font-weight: 400; font-size: 14px; opacity: .75; margin-left: 10px; letter-spacing: 0; }
+  nav { display: flex; gap: 4px; margin-left: auto; }
+  nav button {
+    background: none; border: 0; color: var(--celery); padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 500;
+  }
+  nav button[aria-current="page"] { background: var(--celery); color: var(--basil); }
+  nav button:hover:not([aria-current="page"]) { background: rgba(237,242,228,.14); }
+  .cart-pill {
+    background: var(--tag); color: var(--basil); border: 0; border-radius: 999px; padding: 8px 16px; font-weight: 600; cursor: pointer;
+  }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 36px 24px 64px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .lead { margin: 0 0 32px; color: var(--basil-soft); max-width: 60ch; }
+
+  /* ---------- catalog ---------- */
+  .shop { display: grid; grid-template-columns: 1fr 340px; gap: 32px; align-items: start; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 22px; }
+  .product {
+    background: var(--shelf); border-radius: 6px; padding: 22px 20px 20px; position: relative;
+    border-bottom: 6px solid var(--line); display: flex; flex-direction: column; min-height: 270px;
+  }
+  .product .cat { color: var(--basil-soft); font-size: 14px; }
+  .product h3 { font-size: 20px; line-height: 1.2; font-weight: 600; margin: 4px 0 18px; padding-right: 8px; }
+
+  /* the price tag: the one loud element on the page */
+  .tag {
+    align-self: flex-start; position: relative;
+    background: var(--tag); color: var(--basil);
+    font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1;
+    padding: 12px 18px 12px 30px; margin-left: -20px;
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    transform: rotate(-2deg); transform-origin: left center;
+  }
+  .tag::before {
+    content: ""; position: absolute; left: 12px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
+    border-radius: 50%; background: var(--shelf);
+  }
+  .tag .cur { font-size: 16px; font-weight: 700; }
+
+  .stock { margin: 16px 0 14px; font-size: 14px; }
+  .stock.low { color: var(--tomato); font-weight: 600; }
+  .stock.none { color: var(--tomato); font-weight: 600; }
+  .buy { display: flex; gap: 10px; margin-top: auto; }
+  .qty { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; }
+  .qty button { width: 34px; height: 38px; border: 0; background: none; cursor: pointer; font-size: 18px; border-radius: 999px; }
+  .qty button:disabled { opacity: .3; cursor: default; }
+  .qty output { min-width: 26px; text-align: center; font-weight: 600; }
+  .btn {
+    border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; font-weight: 600;
+    background: var(--basil); color: var(--celery);
+  }
+  .btn:disabled { background: var(--line); color: var(--basil-soft); cursor: default; }
+  .btn.ghost { background: none; color: var(--basil); border: 1.5px solid var(--basil); }
+  .buy .btn { flex: 1; white-space: nowrap; padding: 9px 12px; }
+
+  /* ---------- cart ---------- */
+  .cart {
+    position: sticky; top: 88px; background: var(--basil); color: var(--celery);
+    border-radius: 6px; padding: 24px;
+  }
+  .cart h2 { color: var(--celery); }
+  .cart ul { list-style: none; margin: 0 0 18px; padding: 0; }
+  .cart li { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgba(237,242,228,.18); }
+  .cart li .n { opacity: .75; font-size: 14px; }
+  .cart li button { background: none; border: 0; color: var(--celery); opacity: .6; cursor: pointer; padding: 0 2px; font-size: 18px; line-height: 1; }
+  .cart li button:hover { opacity: 1; }
+  .cart .empty { opacity: .75; margin: 0 0 18px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+  .total b { font-family: var(--display); font-size: 26px; }
+  .cart .btn { width: 100%; background: var(--tag); color: var(--basil); padding: 13px; font-size: 17px; }
+  .cart .btn:disabled { background: rgba(237,242,228,.2); color: rgba(237,242,228,.6); }
+  .cart .result { margin-top: 16px; font-size: 14px; }
+  .cart .result p { margin: 6px 0; }
+  .cart .result .bad { color: #FFB4AA; }
+
+  /* ---------- orders ---------- */
+  table { width: 100%; border-collapse: collapse; background: var(--shelf); border-radius: 6px; overflow: hidden; }
+  th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--celery); }
+  th { font-weight: 600; font-size: 14px; color: var(--basil-soft); background: #F7FAF3; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--celery); font-size: 13px; font-weight: 600; }
+  .empty-state { background: var(--shelf); border-radius: 6px; padding: 40px; text-align: center; }
+
+  /* ---------- staff ---------- */
+  .staff { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .panel { background: var(--shelf); border-radius: 6px; padding: 24px; }
+  .panel p { color: var(--basil-soft); margin: -8px 0 18px; font-size: 15px; }
+  label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 14px; }
+  input, select {
+    display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 6px; background: #fff;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .msg { font-size: 14px; margin: 12px 0 0; min-height: 1.5em; }
+  .msg.bad { color: var(--tomato); }
+
+  /* ---------- footer status ---------- */
+  footer { border-top: 1px solid var(--line); }
+  .foot { max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px; color: var(--basil-soft); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--line); margin-right: 6px; vertical-align: 1px; }
+  .dot.up { background: #2E9B5B; }
+  .dot.down { background: var(--tomato); }
+
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;
+    background: var(--basil); color: var(--celery); padding: 12px 20px; border-radius: 999px; font-weight: 500;
+    transition: opacity .2s, transform .2s; pointer-events: none; z-index: 20;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .bump { animation: bump .35s ease-out; }
+  @keyframes bump { 40% { transform: scale(1.12); } }
+
+  .error-box { background: #FCE4E1; color: #8A1F15; border-radius: 6px; padding: 16px 20px; margin-bottom: 24px; }
+
+  @media (max-width: 900px) {
+    .shop { grid-template-columns: 1fr; }
+    .cart { position: static; }
+    .logo small { display: none; }
+    .top-inner { flex-wrap: wrap; gap: 12px; }
+    nav { margin-left: 0; order: 3; width: 100%; overflow-x: auto; }
+  }
+  @media (max-width: 560px) {
+    main { padding: 24px 16px 48px; }
+    th, td { padding: 10px; font-size: 14px; }
+    .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .tag { transform: none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="#catalog">Store<small>магазин у дома</small></a>
+    <nav aria-label="Разделы">
+      <button data-view="catalog" aria-current="page">Каталог</button>
+      <button data-view="orders">Заказы</button>
+      <button data-view="staff">Склад</button>
+    </nav>
+    <button class="cart-pill" id="cartPill" data-view="catalog">Корзина: <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main>
+  <div id="error" class="error-box" hidden></div>
+
+  <!-- ===== Каталог ===== -->
+  <section id="view-catalog">
+    <h1>Каталог</h1>
+    <p class="lead">Цены и остатки приходят прямо со склада. Положите товары в корзину и оформите заказ — мы сразу зарезервируем их для вас.</p>
+    <div class="shop">
+      <div class="shelf" id="shelf" aria-live="polite"></div>
+      <aside class="cart" aria-labelledby="cartTitle">
+        <h2 id="cartTitle">Корзина</h2>
+        <div id="cartBody"></div>
+        <div class="total"><span>Итого</span><b id="cartTotal">0</b></div>
+        <button class="btn" id="checkout" disabled>Оформить заказ</button>
+        <div class="result" id="checkoutResult" aria-live="polite"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Заказы ===== -->
+  <section id="view-orders" hidden>
+    <h1>Заказы</h1>
+    <p class="lead">Все оформленные заказы. Они хранятся в базе и не пропадают после перезапуска системы.</p>
+    <div id="ordersBody"></div>
+  </section>
+
+  <!-- ===== Склад ===== -->
+  <section id="view-staff" hidden>
+    <h1>Склад</h1>
+    <p class="lead">Раздел для сотрудников: новые товары в каталоге и поставки на склад.</p>
+    <div class="staff">
+      <form class="panel" id="formProduct">
+        <h2>Новый товар</h2>
+        <p>Появится в каталоге сразу после добавления.</p>
+        <label>Название<input name="title" required maxlength="80" placeholder="Например, Green Tea"></label>
+        <div class="row">
+          <label>Цена, $<input name="price" type="number" min="0" step="0.01" required placeholder="4.50"></label>
+          <label>Категория<input name="category" placeholder="groceries"></label>
+        </div>
+        <button class="btn" type="submit">Добавить товар</button>
+        <p class="msg" id="msgProduct" aria-live="polite"></p>
+      </form>
+      <form class="panel" id="formStock">
+        <h2>Поставка</h2>
+        <p>Укажите, сколько штук теперь лежит на складе.</p>
+        <label>Товар<select name="productId" id="stockProduct" required></select></label>
+        <label>Количество, шт.<input name="quantity" type="number" min="0" step="1" required placeholder="40"></label>
+        <button class="btn" type="submit">Сохранить остаток</button>
+        <p class="msg" id="msgStock" aria-live="polite"></p>
+      </form>
+      <div class="panel">
+        <h2>Импорт товаров</h2>
+        <p>Загрузить продукты из открытого каталога DummyJSON. Нужен интернет.</p>
+        <button class="btn ghost" id="importBtn" type="button">Загрузить товары</button>
+        <p class="msg" id="msgImport" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot" aria-label="Состояние сервисов">
+    <span><span class="dot" id="h-catalog"></span>Каталог</span>
+    <span><span class="dot" id="h-inventory"></span>Склад</span>
+    <span><span class="dot" id="h-orders"></span>Заказы</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const money = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const state = { products: [], stock: {}, cart: {}, picks: {} };
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    headers: options.body ? { "Content-Type": "application/json" } : {},
+    ...options,
+    body: options.body ? JSON.stringify(options.body) : undefined,
+  });
+  let data = null;
+  try { data = await res.json(); } catch { /* empty body */ }
+  if (!res.ok) {
+    const msg = (data && (data.error || data.detail || data.title)) || `Ошибка ${res.status}`;
+    const err = new Error(msg); err.status = res.status; err.data = data; throw err;
+  }
+  return data;
+}
+
+function toast(text) {
+  const t = $("#toast"); t.textContent = text; t.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function showError(text) {
+  const box = $("#error");
+  box.hidden = !text; box.textContent = text || "";
+}
+
+/* ---------- views ---------- */
+function show(view) {
+  for (const v of ["catalog", "orders", "staff"]) $("#view-" + v).hidden = v !== view;
+  document.querySelectorAll("nav button").forEach((b) => {
+    if (b.dataset.view === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if (view === "orders") loadOrders();
+  if (view === "staff") fillStockSelect();
+  history.replaceState(null, "", "#" + view);
+}
+document.querySelectorAll("[data-view]").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+
+/* ---------- catalog ---------- */
+async function loadCatalog() {
+  try {
+    const [products, stock] = await Promise.all([api("/api/products"), api("/api/stock")]);
+    state.products = products;
+    state.stock = Object.fromEntries(stock.map((s) => [s.productId, s.quantity]));
+    showError("");
+  } catch (e) {
+    showError("Не удалось загрузить каталог: " + e.message + ". Проверьте, что контейнеры запущены (docker compose ps).");
+  }
+  renderShelf(); renderCart(); fillStockSelect();
+}
+
+function available(id) {
+  const s = state.stock[id];
+  return (s === undefined ? 0 : s) - (state.cart[id] || 0);
+}
+
+function renderShelf() {
+  const shelf = $("#shelf");
+  if (!state.products.length) {
+    shelf.innerHTML = '<div class="empty-state">В каталоге пока нет товаров. Добавьте их во вкладке «Склад».</div>';
+    return;
+  }
+  shelf.innerHTML = state.products.map((p) => {
+    const inStock = state.stock[p.id];
+    const left = available(p.id);
+    const pick = Math.min(state.picks[p.id] || 1, Math.max(left, 1));
+    let stockText, cls = "";
+    if (inStock === undefined) { stockText = "Ещё не поступил на склад"; cls = "none"; }
+    else if (inStock === 0) { stockText = "Закончился"; cls = "none"; }
+    else if (inStock <= 5) { stockText = `Осталось всего ${inStock} шт.`; cls = "low"; }
+    else stockText = `В наличии ${inStock} шт.`;
+    const [whole, frac] = money.format(p.price).split(",");
+    return `
+      <article class="product">
+        <span class="cat">${esc(p.category)}</span>
+        <h3>${esc(p.title)}</h3>
+        <div class="tag" aria-label="Цена ${money.format(p.price)} долларов">${whole}<span class="cur">,${frac} $</span></div>
+        <p class="stock ${cls}">${stockText}</p>
+        <div class="buy">
+          <div class="qty" role="group" aria-label="Количество">
+            <button type="button" data-dec="${p.id}" ${pick <= 1 ? "disabled" : ""} aria-label="Меньше">−</button>
+            <output>${left > 0 ? pick : 0}</output>
+            <button type="button" data-inc="${p.id}" ${pick >= left ? "disabled" : ""} aria-label="Больше">+</button>
+          </div>
+          <button class="btn" type="button" data-add="${p.id}" ${left > 0 ? "" : "disabled"}>В корзину</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+$("#shelf").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.inc) { const id = +b.dataset.inc; state.picks[id] = Math.min((state.picks[id] || 1) + 1, available(id)); renderShelf(); }
+  if (b.dataset.dec) { const id = +b.dataset.dec; state.picks[id] = Math.max((state.picks[id] || 1) - 1, 1); renderShelf(); }
+  if (b.dataset.add) {
+    const id = +b.dataset.add; const n = Math.min(state.picks[id] || 1, available(id));
+    if (n <= 0) return;
+    state.cart[id] = (state.cart[id] || 0) + n; state.picks[id] = 1;
+    const p = state.products.find((x) => x.id === id);
+    toast(`${p.title}: ${n} шт. в корзине`);
+    const pill = $("#cartPill"); pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump");
+    $("#checkoutResult").innerHTML = "";
+    renderShelf(); renderCart();
+  }
+});
+
+/* ---------- cart ---------- */
+function renderCart() {
+  const lines = Object.entries(state.cart).filter(([, n]) => n > 0)
+    .map(([id, n]) => ({ p: state.products.find((x) => x.id === +id), n })).filter((l) => l.p);
+  const count = lines.reduce((s, l) => s + l.n, 0);
+  const total = lines.reduce((s, l) => s + l.n * l.p.price, 0);
+  $("#cartCount").textContent = count;
+  $("#cartTotal").textContent = money.format(total) + " $";
+  $("#checkout").disabled = !lines.length;
+  $("#cartBody").innerHTML = lines.length
+    ? `<ul>${lines.map((l) => `
+        <li><span>${esc(l.p.title)}</span><span class="n">${l.n} × ${money.format(l.p.price)}</span>
+        <button type="button" data-remove="${l.p.id}" aria-label="Убрать ${esc(l.p.title)}">×</button></li>`).join("")}</ul>`
+    : '<p class="empty">Пока пусто. Выберите товары в каталоге.</p>';
+}
+
+$("#cartBody").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-remove]"); if (!b) return;
+  delete state.cart[+b.dataset.remove]; renderShelf(); renderCart();
+});
+
+$("#checkout").addEventListener("click", async () => {
+  const btn = $("#checkout"); btn.disabled = true; btn.textContent = "Оформляем…";
+  const out = [];
+  // Каждая позиция корзины — отдельный заказ в order-service
+  for (const [id, n] of Object.entries(state.cart)) {
+    const p = state.products.find((x) => x.id === +id);
+    try {
+      const order = await api("/api/orders", { method: "POST", body: { productId: +id, quantity: n } });
+      out.push(`<p>Заказ №${order.id}: ${esc(order.productTitle)} × ${order.quantity} — ${money.format(order.total)} $</p>`);
+      delete state.cart[id];
+    } catch (e) {
+      const avail = e.data && e.data.inventory && e.data.inventory.available;
+      const why = avail !== undefined ? `на складе только ${avail} шт.` : e.message;
+      out.push(`<p class="bad">${esc(p ? p.title : "Товар " + id)}: не оформлен, ${esc(why)}</p>`);
+    }
+  }
+  btn.textContent = "Оформить заказ";
+  $("#checkoutResult").innerHTML = out.join("");
+  const ok = out.filter((x) => !x.includes('class="bad"')).length;
+  if (ok) toast(ok === 1 ? "Заказ оформлен" : `Оформлено заказов: ${ok}`);
+  await loadCatalog();
+});
+
+/* ---------- orders ---------- */
+async function loadOrders() {
+  const body = $("#ordersBody");
+  try {
+    const orders = (await api("/api/orders")).sort((a, b) => b.id - a.id);
+    if (!orders.length) {
+      body.innerHTML = '<div class="empty-state">Заказов ещё нет. <button class="btn" data-go="catalog" type="button">Перейти в каталог</button></div>';
+      body.querySelector("[data-go]").addEventListener("click", () => show("catalog"));
+      return;
+    }
+    const dt = new Intl.DateTimeFormat("ru-RU", { dateStyle: "short", timeStyle: "short" });
+    body.innerHTML = `
+      <table>
+        <thead><tr><th>№</th><th>Товар</th><th class="num">Кол-во</th><th class="num hide-sm">Цена</th><th class="num">Сумма</th><th class="hide-sm">Оформлен</th><th class="hide-sm">Статус</th></tr></thead>
+        <tbody>${orders.map((o) => `
+          <tr><td>${o.id}</td><td>${esc(o.productTitle)}</td><td class="num">${o.quantity}</td>
+          <td class="num hide-sm">${money.format(o.unitPrice)} $</td><td class="num"><b>${money.format(o.total)} $</b></td>
+          <td class="hide-sm">${dt.format(new Date(o.createdAt))}</td>
+          <td class="hide-sm"><span class="badge">${o.status === "CREATED" ? "Оформлен" : esc(o.status)}</span></td></tr>`).join("")}
+        </tbody>
+      </table>`;
+  } catch (e) {
+    body.innerHTML = `<div class="error-box">Не удалось загрузить заказы: ${esc(e.message)}</div>`;
+  }
+}
+
+/* ---------- staff ---------- */
+function fillStockSelect() {
+  const sel = $("#stockProduct"); const cur = sel.value;
+  sel.innerHTML = state.products.map((p) =>
+    `<option value="${p.id}">${esc(p.title)} — сейчас ${state.stock[p.id] ?? 0} шт.</option>`).join("");
+  if (cur) sel.value = cur;
+}
+
+function setMsg(el, text, bad) { el.textContent = text; el.classList.toggle("bad", !!bad); }
+
+$("#formProduct").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target); const msg = $("#msgProduct");
+  try {
+    const p = await api("/api/products", { method: "POST", body: {
+      title: f.get("title"), price: Number(f.get("price")), category: f.get("category") || null } });
+    setMsg(msg, `Товар «${p.title}» добавлен. Не забудьте оформить поставку на склад.`);
+    e.target.reset(); await loadCatalog(); $("#stockProduct").value = p.id;
+  } catch (err) { setMsg(msg, err.message, true); }
+});
+
+$("#formStock").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = new FormData(e.target); const msg = $("#msgStock");
+  try {
+    const s = await api(`/api/stock/${f.get("productId")}`, { method: "PUT", body: { quantity: Number(f.get("quantity")) } });
+    const p = state.products.find((x) => x.id === s.productId);
+    setMsg(msg, `Остаток сохранён: ${p ? p.title : "товар"} — ${s.quantity} шт.`);
+    e.target.quantity.value = ""; await loadCatalog(); $("#stockProduct").value = s.productId;
+  } catch (err) { setMsg(msg, err.message, true); }
+});
+
+$("#importBtn").addEventListener("click", async () => {
+  const msg = $("#msgImport"); setMsg(msg, "Загружаем…");
+  try {
+    const r = await api("/api/products/import", { method: "POST" });
+    setMsg(msg, r.imported ? `Добавлено товаров: ${r.imported}. Им нужна поставка на склад.` : "Новых товаров нет: все уже в каталоге.");
+    await loadCatalog();
+  } catch (err) { setMsg(msg, err.message, true); }
+});
+
+/* ---------- service status ---------- */
+async function checkHealth() {
+  for (const s of ["catalog", "inventory", "orders"]) {
+    const dot = $("#h-" + s);
+    try { const r = await fetch("/health/" + s); dot.className = "dot " + (r.ok ? "up" : "down"); dot.title = r.ok ? "работает" : "не отвечает"; }
+    catch { dot.className = "dot down"; dot.title = "не отвечает"; }
+  }
+}
+
+/* ---------- start ---------- */
+loadCatalog();
+checkHealth(); setInterval(checkHealth, 10000);
+const start = location.hash.slice(1);
+if (["orders", "staff"].includes(start)) show(start);
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+﻿Дата: 2026-11-27 15:27:42
+
+### Состояние контейнеров
+PS> docker compose ps
+
+NAME              IMAGE                     COMMAND                  SERVICE             CREATED         STATUS                   PORTS
+store-catalog     store-catalog-service     "dotnet CatalogServi…"   catalog-service     6 seconds ago   Up 1 second              0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+store-inventory   store-inventory-service   "dotnet InventorySer…"   inventory-service   6 seconds ago   Up 1 second              0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp
+store-orders      store-order-service       "dotnet OrderService…"   order-service       6 seconds ago   Up Less than a second    0.0.0.0:8083->8080/tcp, [::]:8083->8080/tcp
+store-postgres    postgres:16               "docker-entrypoint.s…"   postgres            6 seconds ago   Up 5 seconds (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+
+
+### Volume для данных PostgreSQL
+PS> docker volume ls --filter name=db_data
+
+DRIVER    VOLUME NAME
+local     store_db_data
+
+

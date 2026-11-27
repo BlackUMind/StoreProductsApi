@@ -1,0 +1,106 @@
+﻿Дата: 2026-11-27 15:27:42
+
+### Остановка и удаление контейнеров (volume остаётся)
+PS> docker compose down
+
+ Container store-orders Stopping 
+ Container store-orders Stopped 
+ Container store-orders Removing 
+ Container store-orders Removed 
+ Container store-inventory Stopping 
+ Container store-catalog Stopping 
+ Container store-inventory Stopped 
+ Container store-inventory Removing 
+ Container store-catalog Stopped 
+ Container store-catalog Removing 
+ Container store-inventory Removed 
+ Container store-catalog Removed 
+ Container store-postgres Stopping 
+ Container store-postgres Stopped 
+ Container store-postgres Removing 
+ Container store-postgres Removed 
+ Network store_default Removing 
+ Network store_default Removed 
+
+
+### Контейнеров нет
+PS> docker compose ps
+
+NAME      IMAGE     COMMAND   SERVICE   CREATED   STATUS    PORTS
+
+
+### Повторный запуск
+PS> docker compose up -d
+
+ Network store_default Creating 
+ Network store_default Creating 
+ Network store_default Created 
+ Network store_default Created 
+ Container store-postgres Creating 
+ Container store-postgres Created 
+ Container store-catalog Creating 
+ Container store-inventory Creating 
+ Container store-catalog Created 
+ Container store-inventory Created 
+ Container store-orders Creating 
+ Container store-orders Created 
+ Container store-postgres Starting 
+ Container store-postgres Started 
+ Container store-postgres Waiting 
+ Container store-postgres Waiting 
+ Container store-postgres Healthy 
+ Container store-inventory Starting 
+ Container store-postgres Healthy 
+ Container store-catalog Starting 
+ Container store-inventory Started 
+ Container store-catalog Started 
+ Container store-postgres Waiting 
+ Container store-postgres Healthy 
+ Container store-orders Starting 
+ Container store-orders Started 
+
+
+### Состояние после перезапуска
+PS> docker compose ps
+
+NAME              IMAGE                     COMMAND                  SERVICE             CREATED         STATUS                   PORTS
+store-catalog     store-catalog-service     "dotnet CatalogServi…"   catalog-service     7 seconds ago   Up 1 second              0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+store-inventory   store-inventory-service   "dotnet InventorySer…"   inventory-service   7 seconds ago   Up 1 second              0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp
+store-orders      store-order-service       "dotnet OrderService…"   order-service       6 seconds ago   Up Less than a second    0.0.0.0:8083->8080/tcp, [::]:8083->8080/tcp
+store-postgres    postgres:16               "docker-entrypoint.s…"   postgres            7 seconds ago   Up 5 seconds (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+
+
+### Заказы после перезапуска
+PS> curl.exe -s -i http://localhost:8083/api/orders
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:29:08 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+[{"id":1,"productId":1,"productTitle":"Apple","quantity":3,"unitPrice":1.99,"total":5.97,"status":"CREATED","createdAt":"2026-11-27T12:28:58.49077Z"}]
+
+
+### Остаток товара 1 после перезапуска
+PS> curl.exe -s -i http://localhost:8082/api/stock/1
+
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Date: Fri, 27 Nov 2026 12:29:08 GMT
+Server: Kestrel
+Transfer-Encoding: chunked
+
+{"productId":1,"quantity":97,"updatedAt":"2026-11-27T12:28:58.467897Z"}
+
+
+### orders.orders в PostgreSQL
+PS> docker compose exec -T postgres psql -U store -d store -c "SELECT * FROM orders.orders ORDER BY id;"
+
+ id | product_id | product_title | quantity | unit_price | total | status  |          created_at          
+----+------------+---------------+----------+------------+-------+---------+------------------------------
+  1 |          1 | Apple         |        3 |       1.99 |  5.97 | CREATED | 2026-11-27 12:28:58.49077+00
+(1 row)
+
+
+

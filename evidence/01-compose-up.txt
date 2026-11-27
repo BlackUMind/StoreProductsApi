@@ -1,0 +1,323 @@
+﻿Дата: 2026-11-27 15:27:42
+
+### Очистка: контейнеры и volume удалены
+PS> docker compose down -v
+
+
+
+### Сборка образов
+PS> docker compose build
+
+ Image store-catalog-service Building 
+ Image store-inventory-service Building 
+ Image store-order-service Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.74kB 0.0s done
+#1 DONE 0.0s
+
+#2 [inventory-service internal] load build definition from Dockerfile
+#2 ...
+
+#3 [order-service internal] load build definition from Dockerfile
+#3 transferring dockerfile: 748B 0.0s done
+#3 DONE 0.4s
+
+#2 [inventory-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 768B 0.0s done
+#2 DONE 0.4s
+
+#4 [catalog-service internal] load build definition from Dockerfile
+#4 transferring dockerfile: 758B 0.0s done
+#4 DONE 0.4s
+
+#5 [inventory-service internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#5 DONE 0.3s
+
+#6 [catalog-service internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#6 DONE 0.4s
+
+#7 [order-service internal] load .dockerignore
+#7 transferring context:
+#7 transferring context: 75B done
+#7 DONE 0.3s
+
+#8 [inventory-service internal] load .dockerignore
+#8 transferring context: 75B done
+#8 DONE 0.3s
+
+#9 [catalog-service internal] load .dockerignore
+#9 transferring context: 75B done
+#9 DONE 0.3s
+
+#10 [catalog-service internal] load build context
+#10 DONE 0.0s
+
+#11 [order-service internal] load build context
+#11 DONE 0.0s
+
+#12 [inventory-service internal] load build context
+#12 DONE 0.0s
+
+#13 [inventory-service stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:d5633778c754e89a386882eddf8dbee6942447a8a4b8267c19cf1e1158d0b0ac
+#13 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:d5633778c754e89a386882eddf8dbee6942447a8a4b8267c19cf1e1158d0b0ac 0.1s done
+#13 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:d5633778c754e89a386882eddf8dbee6942447a8a4b8267c19cf1e1158d0b0ac 0.1s done
+#13 ...
+
+#12 [inventory-service internal] load build context
+#12 transferring context: 7.30kB 0.0s done
+#12 DONE 0.4s
+
+#11 [order-service internal] load build context
+#11 transferring context: 8.21kB 0.0s done
+#11 DONE 0.4s
+
+#10 [catalog-service internal] load build context
+#10 transferring context: 6.18kB 0.0s done
+#10 DONE 0.4s
+
+#14 [inventory-service build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:0d99ebf1ccad15037b5c98c9fe8979d6b8dbac23812feae2277a0b277b5c5ffa
+#14 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:0d99ebf1ccad15037b5c98c9fe8979d6b8dbac23812feae2277a0b277b5c5ffa 0.1s done
+#14 DONE 1.4s
+
+#13 [catalog-service stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:d5633778c754e89a386882eddf8dbee6942447a8a4b8267c19cf1e1158d0b0ac
+#13 extracting sha256:f2b4ef06ff01a67d4bed7657a4ae379a7d07934b7c3e743454a22a0d5275fb2b
+#13 extracting sha256:f2b4ef06ff01a67d4bed7657a4ae379a7d07934b7c3e743454a22a0d5275fb2b 0.8s done
+#13 extracting sha256:f2b4ef06ff01a67d4bed7657a4ae379a7d07934b7c3e743454a22a0d5275fb2b 0.8s done
+#13 extracting sha256:efdf6b44845c4fe3e24ba690ff1e0ef2aa7df9e2bc2e1c943498cefae75bd118
+#13 extracting sha256:efdf6b44845c4fe3e24ba690ff1e0ef2aa7df9e2bc2e1c943498cefae75bd118 0.4s done
+#13 extracting sha256:efdf6b44845c4fe3e24ba690ff1e0ef2aa7df9e2bc2e1c943498cefae75bd118 0.4s done
+#13 extracting sha256:456132b86eeaf45afaa8081118ad42fa24a1a5d093f0e26ff7714e7b4742dd4f 0.1s done
+#13 extracting sha256:bc2779583e092a64db5ff30d209b65ba7aa647631e450ab0f77f0749ae1e8353
+#13 extracting sha256:bc2779583e092a64db5ff30d209b65ba7aa647631e450ab0f77f0749ae1e8353 0.6s done
+#13 extracting sha256:bc2779583e092a64db5ff30d209b65ba7aa647631e450ab0f77f0749ae1e8353 0.6s done
+#13 extracting sha256:550612595a7e8a6d7aa7d04b8e3d39322ef59c1ce74d2e54564f747f98f12752 0.1s done
+#13 extracting sha256:5ddf84f0f9ba7e1acb2deb5295d242abed105bc3847526a412d80657151f8c0c
+#13 extracting sha256:5ddf84f0f9ba7e1acb2deb5295d242abed105bc3847526a412d80657151f8c0c 0.2s done
+#13 extracting sha256:5ddf84f0f9ba7e1acb2deb5295d242abed105bc3847526a412d80657151f8c0c 0.2s done
+#13 DONE 3.0s
+
+#14 [catalog-service build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:0d99ebf1ccad15037b5c98c9fe8979d6b8dbac23812feae2277a0b277b5c5ffa
+#14 extracting sha256:1b69909a9b9db255575c1f0597207fb4f3bc7e621bed93f871e7e26d3b6ce07b
+#14 ...
+
+#15 [catalog-service stage-1 2/3] WORKDIR /app
+#15 ...
+
+#14 [inventory-service build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:0d99ebf1ccad15037b5c98c9fe8979d6b8dbac23812feae2277a0b277b5c5ffa
+#14 extracting sha256:1b69909a9b9db255575c1f0597207fb4f3bc7e621bed93f871e7e26d3b6ce07b 12.1s done
+#14 extracting sha256:dbbf1d6473a3b7447675158d7760d0df0d4d5801d5fed193ad7474e76cc3565b
+#14 extracting sha256:1b69909a9b9db255575c1f0597207fb4f3bc7e621bed93f871e7e26d3b6ce07b 12.1s done
+#14 ...
+
+#15 [catalog-service stage-1 2/3] WORKDIR /app
+#15 DONE 12.7s
+
+#14 [order-service build 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:0d99ebf1ccad15037b5c98c9fe8979d6b8dbac23812feae2277a0b277b5c5ffa
+#14 extracting sha256:dbbf1d6473a3b7447675158d7760d0df0d4d5801d5fed193ad7474e76cc3565b 3.7s done
+#14 extracting sha256:dbbf1d6473a3b7447675158d7760d0df0d4d5801d5fed193ad7474e76cc3565b 3.7s done
+#14 extracting sha256:c5fd568b59b9f63c70351425bb4d879d3648371930a7461c4242274ce6197921
+#14 extracting sha256:c5fd568b59b9f63c70351425bb4d879d3648371930a7461c4242274ce6197921 0.2s done
+#14 extracting sha256:5ba41fa125ed418009c363055e24737041fd7e8d6ca79deba3e4b90da68f35ec
+#14 extracting sha256:c5fd568b59b9f63c70351425bb4d879d3648371930a7461c4242274ce6197921 0.2s done
+#14 extracting sha256:5ba41fa125ed418009c363055e24737041fd7e8d6ca79deba3e4b90da68f35ec 0.1s done
+#14 extracting sha256:de471c2a5ff60e1eab27f50ddcd0e09ce95cb670b60050d8984d334e2d3b9c17
+#14 extracting sha256:de471c2a5ff60e1eab27f50ddcd0e09ce95cb670b60050d8984d334e2d3b9c17 0.4s done
+#14 extracting sha256:de471c2a5ff60e1eab27f50ddcd0e09ce95cb670b60050d8984d334e2d3b9c17 0.4s done
+#14 DONE 17.9s
+
+#16 [catalog-service build 2/6] WORKDIR /src
+#16 DONE 29.3s
+
+#17 [order-service build 3/6] COPY OrderService.csproj ./
+#17 ...
+
+#18 [catalog-service build 3/6] COPY CatalogService.csproj ./
+#18 DONE 0.6s
+
+#19 [inventory-service build 3/6] COPY InventoryService.csproj ./
+#19 DONE 0.7s
+
+#17 [order-service build 3/6] COPY OrderService.csproj ./
+#17 DONE 0.8s
+
+#20 [inventory-service build 4/6] RUN dotnet restore InventoryService.csproj
+#20 1.646   Determining projects to restore...
+#20 ...
+
+#21 [order-service build 4/6] RUN dotnet restore OrderService.csproj
+#21 1.382   Determining projects to restore...
+#21 3.456   Restored /src/OrderService.csproj (in 1.62 sec).
+#21 DONE 3.7s
+
+#22 [catalog-service build 4/6] RUN dotnet restore CatalogService.csproj
+#22 1.417   Determining projects to restore...
+#22 3.621   Restored /src/CatalogService.csproj (in 1.74 sec).
+#22 DONE 3.9s
+
+#23 [order-service build 5/6] COPY Program.cs ./
+#23 DONE 0.4s
+
+#24 [catalog-service build 5/6] COPY Program.cs ./
+#24 DONE 0.4s
+
+#20 [inventory-service build 4/6] RUN dotnet restore InventoryService.csproj
+#20 4.350   Restored /src/InventoryService.csproj (in 2.34 sec).
+#20 DONE 4.5s
+
+#25 [catalog-service build 6/6] RUN dotnet publish CatalogService.csproj -c Release -o /app/publish     && test -f /app/publish/CatalogService.dll     && ls -la /app/publish
+#25 ...
+
+#26 [inventory-service build 5/6] COPY Program.cs ./
+#26 DONE 0.2s
+
+#27 [inventory-service build 6/6] RUN dotnet publish InventoryService.csproj -c Release -o /app/publish     && test -f /app/publish/InventoryService.dll     && ls -la /app/publish
+#27 1.327   Determining projects to restore...
+#27 1.763   All projects are up-to-date for restore.
+#27 4.647   InventoryService -> /src/bin/Release/net10.0/InventoryService.dll
+#27 4.706   InventoryService -> /app/publish/
+#27 4.740 total 1552
+#27 4.740 drwxr-xr-x 2 root root    4096 Nov 27 12:28 .
+#27 4.740 drwxr-xr-x 3 root root    4096 Nov 27 12:28 ..
+#27 4.740 -rwxr-xr-x 1 root root   78192 Nov 27 12:28 InventoryService
+#27 4.740 -rw-r--r-- 1 root root     949 Nov 27 12:28 InventoryService.deps.json
+#27 4.740 -rw-r--r-- 1 root root   28672 Nov 27 12:28 InventoryService.dll
+#27 4.740 -rw-r--r-- 1 root root   24316 Nov 27 12:28 InventoryService.pdb
+#27 4.740 -rw-r--r-- 1 root root     472 Nov 27 12:28 InventoryService.runtimeconfig.json
+#27 4.740 -rw-r--r-- 1 root root      53 Nov 27 12:28 InventoryService.staticwebassets.endpoints.json
+#27 4.740 -rwxr--r-- 1 root root 1429504 Feb 24  2025 Npgsql.dll
+#27 4.740 -rw-r--r-- 1 root root     492 Nov 27 12:28 web.config
+#27 DONE 4.9s
+
+#25 [catalog-service build 6/6] RUN dotnet publish CatalogService.csproj -c Release -o /app/publish     && test -f /app/publish/CatalogService.dll     && ls -la /app/publish
+#25 1.542   Determining projects to restore...
+#25 2.011   All projects are up-to-date for restore.
+#25 5.098   CatalogService -> /src/bin/Release/net10.0/CatalogService.dll
+#25 5.149   CatalogService -> /app/publish/
+#25 5.190 total 1560
+#25 5.190 drwxr-xr-x 2 root root    4096 Nov 27 12:28 .
+#25 5.190 drwxr-xr-x 3 root root    4096 Nov 27 12:28 ..
+#25 5.190 -rwxr-xr-x 1 root root   78192 Nov 27 12:28 CatalogService
+#25 5.190 -rw-r--r-- 1 root root     943 Nov 27 12:28 CatalogService.deps.json
+#25 5.190 -rw-r--r-- 1 root root   29184 Nov 27 12:28 CatalogService.dll
+#25 5.190 -rw-r--r-- 1 root root   24964 Nov 27 12:28 CatalogService.pdb
+#25 5.190 -rw-r--r-- 1 root root     472 Nov 27 12:28 CatalogService.runtimeconfig.json
+#25 5.190 -rw-r--r-- 1 root root      53 Nov 27 12:28 CatalogService.staticwebassets.endpoints.json
+#25 5.190 -rwxr--r-- 1 root root 1429504 Feb 24  2025 Npgsql.dll
+#25 5.190 -rw-r--r-- 1 root root     490 Nov 27 12:28 web.config
+#25 DONE 5.3s
+
+#28 [order-service build 6/6] RUN dotnet publish OrderService.csproj -c Release -o /app/publish     && test -f /app/publish/OrderService.dll     && ls -la /app/publish
+#28 1.559   Determining projects to restore...
+#28 2.057   All projects are up-to-date for restore.
+#28 5.213   OrderService -> /src/bin/Release/net10.0/OrderService.dll
+#28 5.271   OrderService -> /app/publish/
+#28 5.330 total 1560
+#28 5.330 drwxr-xr-x 2 root root    4096 Nov 27 12:28 .
+#28 5.330 drwxr-xr-x 3 root root    4096 Nov 27 12:28 ..
+#28 5.330 -rwxr--r-- 1 root root 1429504 Feb 24  2025 Npgsql.dll
+#28 5.330 -rwxr-xr-x 1 root root   78192 Nov 27 12:28 OrderService
+#28 5.330 -rw-r--r-- 1 root root     937 Nov 27 12:28 OrderService.deps.json
+#28 5.330 -rw-r--r-- 1 root root   32768 Nov 27 12:28 OrderService.dll
+#28 5.330 -rw-r--r-- 1 root root   25188 Nov 27 12:28 OrderService.pdb
+#28 5.330 -rw-r--r-- 1 root root     472 Nov 27 12:28 OrderService.runtimeconfig.json
+#28 5.330 -rw-r--r-- 1 root root      53 Nov 27 12:28 OrderService.staticwebassets.endpoints.json
+#28 5.330 -rw-r--r-- 1 root root     488 Nov 27 12:28 web.config
+#28 DONE 5.4s
+
+#29 [order-service stage-1 3/3] COPY --from=build /app/publish/ ./
+#29 ...
+
+#30 [catalog-service stage-1 3/3] COPY --from=build /app/publish/ ./
+#30 DONE 0.4s
+
+#31 [inventory-service stage-1 3/3] COPY --from=build /app/publish/ ./
+#31 DONE 0.4s
+
+#29 [order-service stage-1 3/3] COPY --from=build /app/publish/ ./
+#29 DONE 0.5s
+
+#32 [order-service] exporting to image
+#32 exporting layers
+#32 exporting layers 2.4s done
+#32 exporting manifest sha256:a91f9ce3897aaba5856a40e26aa045cd64de91bd59baa83c796273e653588ace
+#32 exporting manifest sha256:a91f9ce3897aaba5856a40e26aa045cd64de91bd59baa83c796273e653588ace 0.3s done
+#32 exporting config sha256:fbda364fe182575561e76a1900fa68a23fc8a8ceb516e685a191c91495c20040
+#32 exporting config sha256:fbda364fe182575561e76a1900fa68a23fc8a8ceb516e685a191c91495c20040 0.4s done
+#32 exporting attestation manifest sha256:49ecfa4b7a1c715267188aecf42bdd0e7bb85b16d387783863bfc6e458edbdc1
+#32 exporting attestation manifest sha256:49ecfa4b7a1c715267188aecf42bdd0e7bb85b16d387783863bfc6e458edbdc1 0.2s done
+#32 exporting manifest list sha256:608f0e613533d9f108e5b6c28510416db7b52d288f3209c8cdf539405d60e0d4
+#32 exporting manifest list sha256:608f0e613533d9f108e5b6c28510416db7b52d288f3209c8cdf539405d60e0d4 0.4s done
+#32 naming to docker.io/library/store-order-service:latest
+#32 naming to docker.io/library/store-order-service:latest 0.1s done
+#32 unpacking to docker.io/library/store-order-service:latest
+#32 unpacking to docker.io/library/store-order-service:latest 0.7s done
+#32 DONE 5.1s
+
+#33 [inventory-service] exporting to image
+#33 exporting layers 2.5s done
+#33 exporting manifest sha256:edec59df65c07a2e93675dec89fa198edb4b13f21a4d8a966e62d837c11b5142 0.3s done
+#33 exporting config sha256:8e51140de4a326093ade995eeb8d7ca3a0a61f6d1a5d640c4aae12f44b3faf1b 0.5s done
+#33 exporting attestation manifest sha256:ffa3736f203fb15bd0191e0e5eb4cb4aae96a61913203d604d571e7b14403691 0.2s done
+#33 exporting manifest list sha256:3c69f5c63353d27d3435b2295aee65bd96cf4b2ac9bb1ccd182329454ddc6bad 0.4s done
+#33 naming to docker.io/library/store-inventory-service:latest 0.1s done
+#33 unpacking to docker.io/library/store-inventory-service:latest 0.7s done
+#33 DONE 5.2s
+
+#34 [catalog-service] exporting to image
+#34 exporting layers 2.7s done
+#34 exporting manifest sha256:01dd1dd51de47fdf274a183124a4349d0e9357a5d71fec88c7dc8d8f6776a120 0.4s done
+#34 exporting config sha256:ed5c5b056f5da9271b3fdd1daa323f8f03ca21a3880ef7d09ac30ca18e1d93ac 0.5s done
+#34 exporting attestation manifest sha256:bf1e52e1ed956b86cbef48129e4e951e663df757a9dabb05508f296ba39c434b 0.2s done
+#34 exporting manifest list sha256:a8249c1e3e111dcf1e899fb1d3f51c179f8ea645fd051504500eb13ee3a78ad3 0.4s done
+#34 naming to docker.io/library/store-catalog-service:latest 0.1s done
+#34 unpacking to docker.io/library/store-catalog-service:latest 0.7s done
+#34 DONE 5.2s
+
+#35 [order-service] resolving provenance for metadata file
+#35 DONE 0.3s
+
+#36 [catalog-service] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#37 [inventory-service] resolving provenance for metadata file
+#37 DONE 0.2s
+ Image store-inventory-service Built 
+ Image store-order-service Built 
+ Image store-catalog-service Built 
+
+
+### Запуск всей системы
+PS> docker compose up -d
+
+ Network store_default Creating 
+ Volume store_db_data Creating 
+ Network store_default Creating 
+ Volume store_db_data Creating 
+ Volume store_db_data Created 
+ Volume store_db_data Created 
+ Network store_default Created 
+ Network store_default Created 
+ Container store-postgres Creating 
+ Container store-postgres Created 
+ Container store-inventory Creating 
+ Container store-catalog Creating 
+ Container store-inventory Created 
+ Container store-catalog Created 
+ Container store-orders Creating 
+ Container store-orders Created 
+ Container store-postgres Starting 
+ Container store-postgres Started 
+ Container store-postgres Waiting 
+ Container store-postgres Waiting 
+ Container store-postgres Healthy 
+ Container store-postgres Healthy 
+ Container store-catalog Starting 
+ Container store-inventory Starting 
+ Container store-catalog Started 
+ Container store-inventory Started 
+ Container store-postgres Waiting 
+ Container store-postgres Healthy 
+ Container store-orders Starting 
+ Container store-orders Started 
+
+

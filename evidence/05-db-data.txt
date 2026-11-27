@@ -1,0 +1,51 @@
+﻿Дата: 2026-11-27 15:27:42
+
+### Таблицы
+PS> docker compose exec -T postgres psql -U store -d store -c "\dt (catalog|inventory|orders).*"
+
+          List of relations
+  Schema   |   Name   | Type  | Owner 
+-----------+----------+-------+-------
+ catalog   | products | table | store
+ inventory | stock    | table | store
+ orders    | orders   | table | store
+(3 rows)
+
+
+
+### catalog.products
+PS> docker compose exec -T postgres psql -U store -d store -c "SELECT id, title, price, category FROM catalog.products ORDER BY id;"
+
+ id |   title    | price | category  
+----+------------+-------+-----------
+  1 | Apple      |  1.99 | groceries
+  2 | Beef Steak | 12.99 | groceries
+  3 | Cat Food   |  8.99 | groceries
+  4 | Green Tea  |  4.50 | groceries
+(4 rows)
+
+
+
+### inventory.stock
+PS> docker compose exec -T postgres psql -U store -d store -c "SELECT * FROM inventory.stock ORDER BY product_id;"
+
+ product_id | quantity |          updated_at           
+------------+----------+-------------------------------
+          1 |       97 | 2026-11-27 12:28:58.467897+00
+          2 |       20 | 2026-11-27 12:28:56.768802+00
+          3 |       50 | 2026-11-27 12:28:56.768802+00
+          4 |       40 | 2026-11-27 12:28:58.366421+00
+(4 rows)
+
+
+
+### orders.orders
+PS> docker compose exec -T postgres psql -U store -d store -c "SELECT * FROM orders.orders ORDER BY id;"
+
+ id | product_id | product_title | quantity | unit_price | total | status  |          created_at          
+----+------------+---------------+----------+------------+-------+---------+------------------------------
+  1 |          1 | Apple         |        3 |       1.99 |  5.97 | CREATED | 2026-11-27 12:28:58.49077+00
+(1 row)
+
+
+
